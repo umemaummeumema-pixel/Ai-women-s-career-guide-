@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HerCareer - Personal Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f8;
+            text-align: center;
+            padding: 30px 15px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #b84d78;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #b84d78;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to HerCareer!</h1>
+
+        <p>Tell us a little about yourself so we can suggest career paths.</p>
+
+        <form action="/submit" method="POST">
+
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <input type="number" name="age" placeholder="Enter your age" min="13" max="100" required>
+
+            <select name="education" required>
+                <option value="">Select your education</option>
+                <option value="B.Com">B.Com</option>
+                <option value="B.A">B.A</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <select name="interest" required>
+                <option value="">Select your interest</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Business">Business</option>
+                <option value="Finance">Finance</option>
+                <option value="Technology">Technology</option>
+                <option value="Government Jobs">Government Jobs</option>
+                <option value="Teaching">Teaching</option>
+                <option value="Creative Arts">Creative Arts</option>
+            </select>
+
+            <input type="text" name="skills" placeholder="Your skills (e.g. Communication, Creativity)" required>
+
+            <button type="submit">Get Career Recommendations</button>
+
+        </form>
+
+        <p><a href="/">Back to Home</a></p>
+
+    </div>
+
+</body>
+</html>
