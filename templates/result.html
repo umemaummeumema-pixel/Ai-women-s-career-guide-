@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Her Career | Your Career Roadmap</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff8fb;
+            color: #482342;
+        }
+
+        header {
+            background: #fff0f6;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px #e9cbd8;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #792c62;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 12px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #512849;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d04489;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 55px 20px 35px;
+            background: linear-gradient(120deg, #fff0f6, #f9d9e9);
+        }
+
+        .welcome .tag {
+            display: inline-block;
+            background: white;
+            color: #a33b76;
+            padding: 9px 18px;
+            border-radius: 25px;
+            margin-bottom: 18px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            color: #762653;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #70546a;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #762653;
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #f1d5e3;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px #ead6e0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .profile-item {
+            background: #fff4f8;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .profile-item strong {
+            display: block;
+            color: #a13b76;
+            margin-bottom: 6px;
+        }
+
+        .profile-item span {
+            color: #594254;
+            overflow-wrap: anywhere;
+        }
+
+        .career-card {
+            background: white;
+            border: 1px solid #f1d5e3;
+            border-radius: 18px;
+            padding: 27px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px #ead6e0;
+        }
+
+        .career-card h3 {
+            color: #8b3269;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .career-card p {
+            color: #705c6c;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .skills-box {
+            background: #fff3f8;
+            padding: 25px;
+            border-radius: 18px;
+            margin: 35px 0;
+        }
+
+        .skills-box h2 {
+            color: #762653;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .skill {
+            background: white;
+            color: #92386e;
+            border: 1px solid #edc7dc;
+            padding: 10px 17px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        .explore-button {
+            display: inline-block;
+            background: #a52f70;
+            color: white;
+            padding: 12px 23px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .explore-button:hover {
+            background: #762653;
+            transform: translateY(-2px);
+        }
+
+        .motivation {
+            margin: 45px 6%;
+            padding: 42px 25px;
+            text-align: center;
+            border-radius: 23px;
+            background: linear-gradient(120deg, #f9d9e9, #fff0f6);
+        }
+
+        .motivation h2 {
+            color: #762653;
+            font-size: 26px;
+            margin-bottom: 17px;
+        }
+
+        .motivation p {
+            color: #60405a;
+            font-size: 18px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .motivation h3 {
+            color: #bd347c;
+            margin-top: 18px;
+            font-size: 17px;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 45px;
+            padding: 12px 25px;
+            background: #762653;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+        }
+
+        footer {
+            background: #512344;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        footer h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+
+            .motivation p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Her Career ♡
+        <span>Your Future, Your Choice</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/profile">Profile</a>
+        <a href="/explore">Career Roadmap</a>
+    </nav>
+</header>
+
+<section class="welcome">
+    <div class="tag">✨ Your Personal Career Guide</div>
+
+    <h1>Welcome, {{ name }}! ♡</h1>
+
+    <p>
+        Your career journey starts here.
+        Explore the opportunities that match your interests
+        and take your next step with confidence.
+    </p>
+</section>
+
+<main class="container">
+
+    <h2 class="section-title">Your Personal Information</h2>
+
+    <section class="profile-card">
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <strong>Name</strong>
+                <span>{{ name }}</span>
+            </div>
+
+            <div class="profile-item">
+                <strong>Age</strong>
+                <span>{{ age }}</span>
+            </div>
+
+            <div class="profile-item">
+                <strong>Education</strong>
+                <span>{{ education }}</span>
+            </div>
+
+            <div class="profile-item">
+                <strong>Interest</strong>
+                <span>{{ interest }}</span>
+            </div>
+
+            <div class="profile-item">
+                <strong>Your Existing Skills</strong>
+                <span>{{ skills if skills else 'Not specified' }}</span>
+            </div>
+
+        </div>
+    </section>
+
+    <h2 class="section-title">Your Recommended Career Paths</h2>
+
+    {% for career in recommendations %}
+
+    <section class="career-card">
+
+        <h3>🌷 {{ career }}</h3>
+
+        <p>
+            This career path may be suitable for your interests
+            and can help you explore new professional opportunities.
+        </p>
+
+        <a class="explore-button"
+           href="{{ url_for('explore', career=career) }}">
+            Explore This Career →
+        </a>
+
+    </section>
+
+    {% endfor %}
+
+    <section class="skills-box">
+
+        <h2>Skills You Can Develop ✨</h2>
+
+        <div class="skill-list">
+
+            {% for skill in skills_advice %}
+
+            <span class="skill">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<section class="motivation">
+
+    <h2>♡ A Little Reminder For You ♡</h2>
+
+    <p>
+        "Your dreams are valid, your ideas matter,
+        and your potential has no limits.
+        Believe in yourself and take one step at a time."
+    </p>
+
+    <h3>
+        Keep Learning. Keep Growing. Keep Shining! ✨
+    </h3>
+
+</section>
+
+<a href="/profile" class="back-button">
+    ← Update My Information
+</a>
+
+<footer>
+    <h3>Her Career ♡</h3>
+    <p>Your Future, Your Choice.</p>
+    <p>Empowering Women. Inspiring Futures.</p>
+    <p>© 2026 Her Career. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
