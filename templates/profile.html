@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Her Career - Your Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            margin: 0;
+            padding: 25px 15px;
+            color: #44313b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(150, 70, 110, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #c04b82;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #806575;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: #b64d7c;
+            font-size: 19px;
+            margin-top: 28px;
+            border-bottom: 1px solid #f5d8e6;
+            padding-bottom: 9px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e8c7d8;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fffafd;
+        }
+
+        .interest-grid,
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid #efd4e1;
+            border-radius: 9px;
+            background: #fffafd;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .option:has(input:checked) {
+            background: #fce1ed;
+            border-color: #d45c91;
+            color: #9e3569;
+        }
+
+        .option input {
+            accent-color: #c04b82;
+        }
+
+        .field-group {
+            display: none;
+        }
+
+        .field-group.active {
+            display: block;
+        }
+
+        .note {
+            color: #806575;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .other-field {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #c04b82;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 28px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #a83d70;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+
+            .interest-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Let's Build Your Future!</h1>
+    <p class="subtitle">
+        Tell us about yourself and discover your career possibilities.
+    </p>
+
+    <form action="{{ url_for('submit') }}" method="POST" id="profileForm">
+
+        <h2>Personal Information</h2>
+
+        <label>Your Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+
+        <label>Your Age</label>
+        <input type="number" name="age"
+               min="15" max="100"
+               placeholder="Enter your age" required>
+
+        <h2>Educational Background</h2>
+
+        <label>Education Level</label>
+        <select name="education_level" id="education_level" required>
+            <option value="">Select education level</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Undergraduate">Undergraduate</option>
+            <option value="Postgraduate">Postgraduate</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Select Your Stream</label>
+        <select name="department" id="department" required>
+            <option value="">Select your stream</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Science">Science</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Medical and Healthcare">Medical and Healthcare</option>
+            <option value="Arts and Humanities">Arts and Humanities</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Your Course</label>
+        <select name="course" id="course" required>
+            <option value="">First select your stream</option>
+        </select>
+
+        <div class="other-field" id="otherCourseBox">
+            <label>Enter Your Course</label>
+            <input type="text" name="other_course"
+                   placeholder="Enter your course">
+        </div>
+
+        <label>Current Year</label>
+        <select name="year" required>
+            <option value="">Select your year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <h2>Career Interests</h2>
+
+        <p class="note">
+            Select the career fields that interest you.
+            You can select more than one.
+        </p>
+
+        <div id="careerGroups">
+
+            <!-- COMMERCE -->
+            <div class="field-group" data-stream="Commerce">
+                <h3>Commerce and Business</h3>
+                <div class="interest-grid">
+                    <label class="option"><input type="checkbox" name="interest" value="Accounting"> Accounting</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Finance"> Finance</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Banking"> Banking</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Marketing"> Marketing</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Digital Marketing"> Digital Marketing</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Business Management"> Business Management</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Entrepreneurship"> Entrepreneurship</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Economics"> Economics</label>
+                </div>
+            </div>
+
+            <!-- SCIENCE -->
+            <div class="field-group" data-stream="Science">
+                <h3>Science and Research</h3>
+                <div class="interest-grid">
+                    <label class="option"><input type="checkbox" name="interest" value="Biotechnology"> Biotechnology</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Microbiology"> Microbiology</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Biochemistry"> Biochemistry</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Forensic Science"> Forensic Science</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Environmental Science"> Environmental Science</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Physics"> Physics</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Chemistry"> Chemistry</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Mathematics"> Mathematics</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Zoology"> Zoology</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Botany"> Botany</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Data Analytics"> Data Analytics</label>
+                </div>
+            </div>
+
+            <!-- ENGINEERING -->
+            <div class="field-group" data-stream="Engineering">
+                <h3>Engineering and Technology</h3>
+                <div class="interest-grid">
+                    <label class="option"><input type="checkbox" name="interest" value="Software Development"> Software Development</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Artificial Intelligence"> Artificial Intelligence</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Cybersecurity"> Cybersecurity</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Web Development"> Web Development</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Robotics"> Robotics</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Data Analytics"> Data Analytics</label>
+                </div>
+            </div>
+
+            <!-- MEDICAL -->
+            <div class="field-group" data-stream="Medical and Healthcare">
+                <h3>Medical and Healthcare</h3>
+                <div class="interest-grid">
+                    <label class="option"><input type="checkbox" name="interest" value="Healthcare"> Healthcare</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Pharmacy"> Pharmacy</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Nursing"> Nursing</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Nutrition and Dietetics"> Nutrition and Dietetics</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Medical Laboratory Technology"> Medical Laboratory Technology</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Psychology"> Psychology</label>
+                </div>
+            </div>
+
+            <!-- ARTS -->
+            <div class="field-group" data-stream="Arts and Humanities">
+                <h3>Arts and Humanities</h3>
+                <div class="interest-grid">
+                    <label class="option"><input type="checkbox" name="interest" value="Education"> Education</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Law"> Law</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Psychology"> Psychology</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Journalism"> Journalism</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Content Creation"> Content Creation</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Design"> Design</label>
+                </div>
+            </div>
+
+            <!-- OTHER -->
+            <div class="field-group" data-stream="Other">
+                <h3>Explore Different Fields</h3>
+                <div class="interest-grid">
+                    <label class="option"><input type="checkbox" name="interest" value="Marketing"> Marketing</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Technology"> Technology</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Finance"> Finance</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Healthcare"> Healthcare</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Education"> Education</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Entrepreneurship"> Entrepreneurship</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Law"> Law</label>
+                    <label class="option"><input type="checkbox" name="interest" value="Design"> Design</label>
+                </div>
+            </div>
+
+        </div>
+
+        <label class="option" style="margin-top:18px;">
+            <input type="checkbox" id="exploreOther">
+            I want to explore careers outside my education stream
+        </label>
+
+        <div class="field-group" id="allCareerGroups">
+            <h3>Explore Other Career Fields</h3>
+            <div class="interest-grid">
+                <label class="option"><input type="checkbox" name="interest" value="Marketing"> Marketing</label>
+                <label class="option"><input type="checkbox" name="interest" value="Digital Marketing"> Digital Marketing</label>
+                <label class="option"><input type="checkbox" name="interest" value="Finance"> Finance</label>
+                <label class="option"><input type="checkbox" name="interest" value="Technology"> Technology</label>
+                <label class="option"><input type="checkbox" name="interest" value="Healthcare"> Healthcare</label>
+                <label class="option"><input type="checkbox" name="interest" value="Education"> Education</label>
+                <label class="option"><input type="checkbox" name="interest" value="Law"> Law</label>
+                <label class="option"><input type="checkbox" name="interest" value="Design"> Design</label>
+                <label class="option"><input type="checkbox" name="interest" value="Entrepreneurship"> Entrepreneurship</label>
+                <label class="option"><input type="checkbox" name="interest" value="Government Jobs"> Government Jobs</label>
+                <label class="option"><input type="checkbox" name="interest" value="Psychology"> Psychology</label>
+                <label class="option"><input type="checkbox" name="interest" value="Content Creation"> Content Creation</label>
+            </div>
+        </div>
+
+        <div class="other-field" id="otherInterestBox">
+            <label>Any Other Career Interest?</label>
+            <input type="text" name="other_interest" placeholder="Enter your career interest">
+        </div>
+        <h2>Your Skills</h2>
+
+        <p class="note">Select the skills you already have.</p>
+
+        <div class="skills-grid">
+            <label class="option"><input type="checkbox" name="skills" value="Communication"> Communication</label>
+            <label class="option"><input type="checkbox" name="skills" value="Leadership"> Leadership</label>
+            <label class="option"><input type="checkbox" name="skills" value="Teamwork"> Teamwork</label>
+            <label class="option"><input type="checkbox" name="skills" value="Time Management"> Time Management</label>
+            <label class="option"><input type="checkbox" name="skills" value="MS Excel"> MS Excel</label>
+            <label class="option"><input type="checkbox" name="skills" value="MS Word"> MS Word</label>
+            <label class="option"><input type="checkbox" name="skills" value="PowerPoint"> PowerPoint</label>
+            <label class="option"><input type="checkbox" name="skills" value="Canva"> Canva</label>
+            <label class="option"><input type="checkbox" name="skills" value="Python"> Python</label>
+            <label class="option"><input type="checkbox" name="skills" value="HTML and CSS"> HTML and CSS</label>
+            <label class="option"><input type="checkbox" name="skills" value="Data Analysis"> Data Analysis</label>
+            <label class="option"><input type="checkbox" name="skills" value="Problem Solving"> Problem Solving</label>
+            <label class="option"><input type="checkbox" name="skills" value="Content Writing"> Content Writing</label>
+            <label class="option"><input type="checkbox" name="skills" value="Graphic Design"> Graphic Design</label>
+            <label class="option"><input type="checkbox" name="skills" value="Accounting"> Accounting</label>
+            <label class="option"><input type="checkbox" name="skills" value="Research"> Research</label>
+            <label class="option"><input type="checkbox" name="skills" value="Critical Thinking"> Critical Thinking</label>
+            <label class="option"><input type="checkbox" name="skills" value="Other"> Other</label>
+        </div>
+
+        <div class="other-field" id="otherSkillBox">
+            <label>Enter Another Skill</label>
+            <input type="text" name="other_skill" placeholder="Enter your skill">
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Discover My Career Path
+        </button>
+
+    </form>
+</div>
+
+<script>
+    const department = document.getElementById("department");
+    const course = document.getElementById("course");
+
+    const courses = {
+        "Commerce": [
+            "B.Com",
+            "B.Com Computer Applications",
+            "B.Com Honours",
+            "BBA",
+            "BA Economics"
+        ],
+
+        "Science": [
+            "B.Sc Biotechnology",
+            "B.Sc Microbiology",
+            "B.Sc Biochemistry",
+            "B.Sc Mathematics",
+            "B.Sc Physics",
+            "B.Sc Chemistry",
+            "B.Sc Zoology",
+            "B.Sc Botany",
+            "B.Sc Computer Science",
+            "B.Sc Forensic Science"
+        ],
+
+        "Engineering": [
+            "B.Tech Computer Science",
+            "B.Tech Information Technology",
+            "B.Tech Electronics",
+            "B.Tech Mechanical",
+            "B.Tech Civil",
+            "B.Tech Artificial Intelligence"
+        ],
+
+        "Medical and Healthcare": [
+            "MBBS",
+            "B.Pharmacy",
+            "B.Sc Nursing",
+            "BPT",
+            "B.Sc Medical Laboratory Technology",
+            "B.Sc Nutrition"
+        ],
+
+        "Arts and Humanities": [
+            "BA Psychology",
+            "BA English",
+            "BA History",
+            "BA Political Science",
+            "BA Journalism",
+            "LLB"
+        ],
+
+        "Other": ["Other"]
+    };
+
+    function updateCourses() {
+        const stream = department.value;
+
+        course.innerHTML =
+            '<option value="">Select your course</option>';
+
+        (courses[stream] || []).forEach(function(item) {
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = item;
+            course.appendChild(option);
+        });
+
+        document.getElementById("otherCourseBox").style.display =
+            stream === "Other" ? "block" : "none";
+
+        updateCareerInterests();
+    }
+
+    function updateCareerInterests() {
+        const stream = department.value;
+
+        const groups = document.querySelectorAll(
+            "#careerGroups .field-group"
+        );
+
+        groups.forEach(function(group) {
+            const show = group.dataset.stream === stream;
+
+            group.classList.toggle("active", show);
+
+            if (!show) {
+                group.querySelectorAll(
+                    'input[type="checkbox"]'
+                ).forEach(function(box) {
+                    box.checked = false;
+                });
+            }
+        });
+
+        document.getElementById(
+            "allCareerGroups"
+        ).classList.remove("active");
+
+        document.getElementById("exploreOther").checked = false;
+    }
+
+    department.addEventListener("change", updateCourses);
+
+    document.getElementById("exploreOther").addEventListener(
+        "change",
+        function() {
+            document.getElementById(
+                "allCareerGroups"
+            ).classList.toggle("active", this.checked);
+        }
+    );
+
+    document.querySelectorAll(
+        'input[name="interest"]'
+    ).forEach(function(box) {
+        box.addEventListener("change", function() {
+            document.getElementById(
+                "otherInterestBox"
+            ).style.display =
+                document.querySelector(
+                    'input[name="interest"][value="Other"]:checked'
+                ) ? "block" : "none";
+        });
+    });
+
+    document.querySelectorAll(
+        'input[name="skills"]'
+    ).forEach(function(box) {
+        box.addEventListener("change", function() {
+            document.getElementById(
+                "otherSkillBox"
+            ).style.display =
+                document.querySelector(
+                    'input[name="skills"][value="Other"]:checked'
+                ) ? "block" : "none";
+        });
+    });
+
+    document.getElementById("profileForm").addEventListener(
+        "submit",
+        function(event) {
+            const interests = document.querySelectorAll(
+                'input[name="interest"]:checked'
+            );
+
+            const skills = document.querySelectorAll(
+                'input[name="skills"]:checked'
+            );
+
+            if (interests.length === 0) {
+                event.preventDefault();
+                alert("Please select at least one career interest.");
+                return;
+            }
+
+            if (skills.length === 0) {
+                event.preventDefault();
+                alert("Please select at least one skill.");
+                return;
+            }
+
+            const otherInterest = document.querySelector(
+                'input[name="interest"][value="Other"]:checked'
+            );
+
+            if (otherInterest &&
+                !document.querySelector(
+                    'input[name="other_interest"]'
+                ).value.trim()) {
+                event.preventDefault();
+                alert("Please enter your other career interest.");
+                return;
+            }
+
+            const otherSkill = document.querySelector(
+                'input[name="skills"][value="Other"]:checked'
+            );
+
+            if (otherSkill &&
+                !document.querySelector(
+                    'input[name="other_skill"]'
+                ).value.trim()) {
+                event.preventDefault();
+                alert("Please enter your other skill.");
+            }
+        }
+    );
+</script>
+
+</body>
+</html>
